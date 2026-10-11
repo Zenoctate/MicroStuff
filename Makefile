@@ -67,7 +67,7 @@ dump:
 check:
 	avrdude -p $(MICROCONTROLLER) -c arduino -P $(PORT) -b 115200 -v
 
-showtty:
+showtty: flash
 	sudo screen $(PORT) 9600
 
 clean:

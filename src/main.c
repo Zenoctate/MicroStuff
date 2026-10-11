@@ -10,20 +10,25 @@ void main() {
     init_timer0();
     init_usart0();
     init_spi();
-    
-    // Enable interrupts
-    __asm__ __volatile__("sei" ::: "memory");
-    
+    __asm__ __volatile__("sei" ::: "memory"); // Enable interrupts
+
+    // Set D10 as RESET to Atmega8a
+    *DDRB |= bit2;
+    *PORTB |= bit2;
+    delay(1000);
+    *PORTB &= ~bit2;
+
+    // A hello test message
     serialSend("Hello from microcontroller\r\n");
 
-    // Communicate with Atmega8a
+    // Communicate with Atmega8a (Programming enable)
     transmit_spi(0xAC);
     transmit_spi(0x53);
     uint8_t response = transmit_spi(0x00);
     transmit_spi(0x00);
 
     if(response == 0x53) {
-        serialSend("Success connection!!\r\n");
+        serialSend("Successful connection!!\r\n");
     } else {
         serialSend("Failure...\r\n");
     }
